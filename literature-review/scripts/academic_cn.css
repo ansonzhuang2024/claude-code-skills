@@ -1,0 +1,165 @@
+/* academic_cn.css — 中文学术论文 PDF 排版样式 */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+@page {
+  size: A4;
+  margin: 2.54cm 3.17cm 2.54cm 3.17cm; /* 上下2.54cm，左右3.17cm（Word默认学术页边距）*/
+}
+
+body {
+  font-family: "Noto Serif SC", "SimSun", "宋体", serif;
+  font-size: 12pt;
+  line-height: 1.8;
+  color: #000000;
+  text-align: justify;
+  hyphens: none;
+}
+
+/* ── 标题层级 ── */
+h1 {
+  font-family: "Noto Sans SC", "SimHei", "黑体", sans-serif;
+  font-size: 16pt;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 24pt;
+  line-height: 1.4;
+}
+
+h2 {
+  font-family: "Noto Sans SC", "SimHei", "黑体", sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  margin-top: 18pt;
+  margin-bottom: 6pt;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: "Noto Sans SC", "SimHei", "黑体", sans-serif;
+  font-size: 12pt;
+  font-weight: 700;
+  margin-top: 12pt;
+  margin-bottom: 4pt;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 12pt;
+  font-weight: 700;
+  margin-top: 10pt;
+  margin-bottom: 4pt;
+}
+
+/* ── 正文段落 ── */
+p {
+  margin-top: 0;
+  margin-bottom: 6pt;
+  text-indent: 2em; /* 中文首行缩进 */
+}
+
+/* 紧跟标题的段落不缩进 */
+h1 + p, h2 + p, h3 + p, h4 + p {
+  text-indent: 2em;
+}
+
+/* ── 表格 ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5pt;
+  margin: 12pt 0;
+  page-break-inside: avoid;
+}
+
+th {
+  background-color: #f2f2f2;
+  border: 1px solid #999;
+  padding: 5pt 8pt;
+  text-align: center;
+  font-weight: 700;
+}
+
+td {
+  border: 1px solid #bbb;
+  padding: 4pt 8pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+caption {
+  font-size: 10pt;
+  text-align: center;
+  margin-bottom: 4pt;
+  font-weight: 700;
+}
+
+/* ── 引用块 ── */
+blockquote {
+  margin: 8pt 0 8pt 2em;
+  padding-left: 1em;
+  border-left: 3px solid #ccc;
+  color: #444;
+  font-size: 11pt;
+}
+
+/* ── 参考文献 ── */
+/* 参考文献列表：悬挂缩进 */
+ol, ul {
+  padding-left: 2em;
+  margin: 6pt 0;
+}
+
+li {
+  margin-bottom: 4pt;
+  line-height: 1.6;
+  text-indent: 0;
+}
+
+/* 参考文献专区样式 */
+h2:last-of-type + ol,
+h2:last-of-type + p + ol {
+  list-style-type: none;
+  padding-left: 0;
+  counter-reset: ref-counter;
+}
+
+/* ── 代码块 ── */
+code {
+  font-family: "Courier New", monospace;
+  font-size: 10pt;
+  background-color: #f5f5f5;
+  padding: 1pt 3pt;
+}
+
+pre {
+  background-color: #f5f5f5;
+  padding: 8pt;
+  font-size: 10pt;
+  line-height: 1.5;
+  overflow-x: auto;
+  margin: 8pt 0;
+}
+
+/* ── 分页控制 ── */
+h1, h2 {
+  page-break-before: auto;
+}
+
+.page-break {
+  page-break-after: always;
+}
+
+/* ── 页眉页脚（weasyprint 支持）── */
+@page {
+  @bottom-center {
+    content: counter(page);
+    font-size: 10pt;
+    font-family: "Noto Sans SC", sans-serif;
+  }
+}
